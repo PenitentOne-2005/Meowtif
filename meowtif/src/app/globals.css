@@ -35,6 +35,7 @@ body {
   min-height: 100dvh;
   margin: 0 auto;
   padding: 40px 20px 56px;
+  animation: page-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .header {
@@ -65,9 +66,9 @@ body {
   color: #ffffff;
   background-color: var(--accent);
   transition:
-    background-color 0.15s ease,
-    transform 0.1s ease,
-    opacity 0.15s ease;
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    opacity 0.16s ease;
 
   &:disabled {
     opacity: 0.55;
@@ -102,8 +103,9 @@ body {
   font-size: 13px;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
 
   &:hover:not(:disabled) {
     background-color: #ffe4e6;
@@ -113,6 +115,10 @@ body {
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
   }
 }
 
@@ -179,6 +185,13 @@ body {
   gap: 12px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
+  overflow: hidden;
+  animation: reminder-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reminder-item.is-removing {
+  animation: reminder-out 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
 }
 
 .reminder-body {
@@ -202,4 +215,54 @@ body {
   margin: 0;
   font-size: 14px;
   color: var(--muted);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reminder-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reminder-out {
+  from {
+    opacity: 1;
+    max-height: 140px;
+    transform: translateX(0) scale(1);
+    margin-bottom: 0;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+    transform: translateX(18px) scale(0.96);
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .reminder-item,
+  .reminder-item.is-removing,
+  .btn,
+  .btn-delete {
+    animation: none;
+    transition: none;
+  }
 }

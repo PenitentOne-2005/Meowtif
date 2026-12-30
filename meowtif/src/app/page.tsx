@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getErrorMessage, urlBase64ToUint8Array } from "./shared/utils";
+import { getErrorMessage, urlBase64ToUint8Array, wait } from "./shared/utils";
 import { remindersService } from "./shared/services";
 import useRemindersInit from "./hooks";
 
@@ -19,6 +19,7 @@ const Home = () => {
   const [dateTime, setDateTime] = useState("");
   const [loading, setLoading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [removingIds, setRemovingIds] = useState<string[]>([]);
 
   async function enableNotifications() {
     if (!("serviceWorker" in navigator)) return;
@@ -78,7 +79,12 @@ const Home = () => {
     setDeletingId(id);
     try {
       await remindersService.deleteReminder(id);
+
+      setRemovingIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      await wait();
+
       setReminders((prev) => prev.filter((r) => r.id !== id));
+      setRemovingIds((prev) => prev.filter((item) => item !== id));
     } catch (err) {
       alert(getErrorMessage(err));
     } finally {
@@ -135,7 +141,12 @@ const Home = () => {
         ) : (
           <div className="list">
             {reminders.map((r) => (
-              <div key={r.id} className="card reminder-item">
+              <div
+                key={r.id}
+                className={`card reminder-item ${
+                  removingIds.includes(r.id) ? "is-removing" : ""
+                }`}
+              >
                 <div className="reminder-body">
                   <p className="reminder-text">{r.text}</p>
                   <p className="reminder-date">
