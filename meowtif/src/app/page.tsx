@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { getErrorMessage, urlBase64ToUint8Array, wait } from "./shared/utils";
+import {
+  getDefaultDateTime,
+  getErrorMessage,
+  urlBase64ToUint8Array,
+  wait,
+} from "./shared/utils";
 import { remindersService } from "./shared/services";
 import useRemindersInit from "./hooks";
+import DateTimeInput from "./DateTimeInput";
 
 const Home = () => {
   const {
@@ -67,7 +73,7 @@ const Home = () => {
 
       setReminders((prev) => [reminder, ...prev]);
       setText("");
-      setDateTime("");
+      setDateTime(getDefaultDateTime(0));
     } catch (err) {
       alert(getErrorMessage(err));
     } finally {
@@ -118,12 +124,10 @@ const Home = () => {
           className="input"
           required
         />
-        <input
-          type="datetime-local"
+        <DateTimeInput
           value={dateTime}
-          onChange={(e) => setDateTime(e.target.value)}
+          onChange={setDateTime}
           className="input"
-          required
         />
         <button type="submit" disabled={loading} className="btn btn-submit">
           {loading ? "Сохраняю..." : "Напомнить"}

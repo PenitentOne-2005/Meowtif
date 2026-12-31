@@ -217,6 +217,12 @@ body {
   color: var(--muted);
 }
 
+.input[type="datetime-local"] {
+  min-height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 @keyframes page-in {
   from {
     opacity: 0;
