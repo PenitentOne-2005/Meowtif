@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { Redis } from "@upstash/redis";
 import { verifySignatureAppRouter } from "@upstash/qstash/nextjs";
 
